@@ -1,33 +1,33 @@
-name: CI
+name: CI – Quality Gate
 
 on:
   pull_request:
-  push:
-    branches: [develop]
+    branches: [main, develop]
 
 jobs:
-  build-test:
+  ci:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 18
-          cache: 'npm'
+          cache: npm
 
-      - name: Install Dependencies
+      - name: Install dependencies
         run: npm ci
+
+      - name: Type check
+        run: npm run typecheck --if-present
 
       - name: Lint
         run: npm run lint --if-present
 
-      - name: Run Tests
+      - name: Unit Tests
         run: npm test -- --ci --watchAll=false
-        if: ${{ exists('package.json') }}
+        if: always()
 
       - name: Build
         run: npm run build
