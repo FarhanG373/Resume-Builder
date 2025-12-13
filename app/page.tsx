@@ -25,7 +25,7 @@ const [loading, setLoading] = useState(false);
     setDetailsData((prev: any) => ({ ...prev, ...value }));
   };
 
-  const handleColorsChange = (value: any) => {
+  const handleColorsChange = (value: number) => {
     setColors((prev: any) => ({ ...prev, ...value }));
   };
 
