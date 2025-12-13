@@ -63,7 +63,7 @@ const [loading, setLoading] = useState(false);
     },
     {
       title: "Layout Align",
-      content: <LayoutAlign onLayoutChange={onLayoutChange} />,
+      content: <LayoutAlign onLayoutChange={onLayoutChange}/>,
     },
   ];
 
