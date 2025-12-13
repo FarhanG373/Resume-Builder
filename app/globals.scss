@@ -1,11 +1,14 @@
 @import "mfg-ui-components/dist/styles.css";
-
+.cutomHeight {
+  height: 97vh;
+  overflow-y: auto;}
 @media print {
   body * {
     visibility: hidden;
   }
 
-  #print-area, #print-area * {
+  #print-area,
+  #print-area * {
     visibility: visible;
   }
 

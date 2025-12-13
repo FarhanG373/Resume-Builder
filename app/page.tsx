@@ -69,10 +69,11 @@ const [loading, setLoading] = useState(false);
 
   return (
     <main className="main-content">
-      <Wrapper wrapClass="fluidWrap">
+      <Wrapper wrapClass="fluidWrap" >
         <FlexWrap FlexWrap="wrap">
           <Flex FlexWidth="col-4">
             <Card
+              CardCustomClass="cutomHeight"
               cardHeading="Add your details"
               cardBodyChildren={
                 <>
@@ -87,6 +88,7 @@ const [loading, setLoading] = useState(false);
 
           <Flex FlexWidth="col-8">
             <Card
+              CardCustomClass="cutomHeight"
               cardHeading="Preview"
               cardFooterChildren={  <Button onClick={() => window.print()}>Preview</Button>}
               cardBodyChildren={
