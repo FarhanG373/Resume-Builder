@@ -1,0 +1,23 @@
+name: Security Scan
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'   # weekly
+  pull_request:
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dependency audit
+        run: npm audit --audit-level=high
+
+      - name: CodeQL Scan
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript
+
+      - uses: github/codeql-action/analyze@v3
