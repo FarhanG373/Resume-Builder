@@ -69,7 +69,7 @@ const [loading, setLoading] = useState(false);
 
   return (
     <main className="main-content">
-      <Wrapper wrapClass="fluidWrap" >
+      <Wrapper wrapClass="fluidWrap">
         <FlexWrap FlexWrap="wrap">
           <Flex FlexWidth="col-4">
             <Card
