@@ -1,27 +1,29 @@
-name: Deploy Resume Builder
+name: Production Deploy
 
 on:
   push:
     branches: [main]
+    tags:
+      - 'v*.*.*'
 
 permissions:
   contents: write
+  deployments: write
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment: production
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 18
-          cache: 'npm'
+          cache: npm
 
-      - name: Install Dependencies
+      - name: Install
         run: npm ci
 
       - name: Build
@@ -31,4 +33,4 @@ jobs:
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./build   # change to ./dist if using Vite
+          publish_dir: ./build
